@@ -303,7 +303,62 @@ public class SurveyRepositoryImpl implements SurveyRepository, SurveyRepositoryR
 	 * @see it.unimib.unimibmodules.exception.FormatException
 	 * @see it.unimib.unimibmodules.exception.ExceptionController#handleFormatException
 	 */
-	public List<Integer> getListToSave(Set<SurveyQuestions> surveyQuestions, int surveyId) {
+	public List<Integer> getListToSave(
+            Set<SurveyQuestions> surveyQuestions, int surveyId) {
+
+        List<Integer> idIn = new ArrayList<>(surveyQuestions.size());
+
+        if (surveyQuestions.isEmpty()) {
+            return idIn;
+        }
+
+        List<Integer> storedIds =
+                surveyQuestionsDAO.questionIdsBySurvey(surveyId);
+
+        Set<Integer> existingIds = new HashSet<>(storedIds);
+
+        if (existingIds.size() != storedIds.size()
+                || needsIndividualLookup(surveyQuestions, surveyId, existingIds)) {
+            return getListToSaveIndividually(surveyQuestions, surveyId);
+        }
+
+        for (SurveyQuestions surveyQuestion : surveyQuestions) {
+            int idQuestion = surveyQuestion.getQuestion().getId();
+
+            if (existingIds.add(idQuestion)) {
+                surveyQuestionsDAO.save(surveyQuestion);
+            }
+
+            idIn.add(idQuestion);
+        }
+
+        return idIn;
+    }
+
+    private static boolean needsIndividualLookup(
+            Set<SurveyQuestions> surveyQuestions,
+            int surveyId, Set<Integer> existingIds) {
+
+        for (SurveyQuestions link : surveyQuestions) {
+            if (link == null || link.getQuestion() == null) {
+                return true;
+            }
+
+            if (existingIds.contains(link.getQuestion().getId())) {
+                continue;
+            }
+
+            if (link.getId() != 0
+                    || link.getSurvey() == null
+                    || link.getSurvey().getId() != surveyId) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private List<Integer> getListToSaveIndividually(Set<SurveyQuestions> surveyQuestions, int surveyId) {
 		List<Integer> idIn = new ArrayList<>();
 		for (SurveyQuestions surveyQuestion : surveyQuestions) {
 			int idQuestion = surveyQuestion.getQuestion().getId();
@@ -327,24 +382,20 @@ public class SurveyRepositoryImpl implements SurveyRepository, SurveyRepositoryR
 	 * @see it.unimib.unimibmodules.exception.ExceptionController#handleFormatException
 	 */
 	@Override
-	public void modifyQuestions(Set<SurveyQuestions> surveyQuestions, int surveyId) throws FormatException {
-		List<Integer> idIn = getListToSave(surveyQuestions, surveyId);
-		List<SurveyQuestions> result;
-		if ((surveyQuestions == null || surveyQuestions.isEmpty())) {
-			result = (List<SurveyQuestions>) surveyQuestionsDAO.questionBySurvey(surveyId);
-			if (!(result == null || result.isEmpty())) {
-				for (SurveyQuestions surveyQuestion : result) {
-					surveyQuestionsDAO.delete(surveyQuestion);
-				}
-			}
+	public void modifyQuestions(
+            Set<SurveyQuestions> surveyQuestions, int surveyId)
+            throws FormatException {
 
-		} else {
-			result = (List<SurveyQuestions>) surveyQuestionsDAO.questionNotIn(idIn, surveyId);
-			if (!(result == null || result.isEmpty())) {
-				for (SurveyQuestions surveyQuestion : result) {
-					surveyQuestionsDAO.delete(surveyQuestion);
-				}
-			}
-		}
-	}
+        List<Integer> idIn = getListToSave(surveyQuestions, surveyId);
+
+        Iterable<SurveyQuestions> result = surveyQuestions.isEmpty()
+                ? surveyQuestionsDAO.questionBySurvey(surveyId)
+                : surveyQuestionsDAO.questionNotIn(idIn, surveyId);
+
+        if (result != null) {
+            for (SurveyQuestions surveyQuestion : result) {
+                surveyQuestionsDAO.delete(surveyQuestion);
+            }
+        }
+    }
 }

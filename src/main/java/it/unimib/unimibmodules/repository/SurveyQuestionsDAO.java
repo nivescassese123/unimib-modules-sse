@@ -18,4 +18,8 @@ public interface SurveyQuestionsDAO extends CrudRepository<SurveyQuestions, Inte
 	
 	@Query("SELECT s FROM SurveyQuestions s Where s.survey.id = :idSurvey")
     Iterable<SurveyQuestions> questionBySurvey(@Param("idSurvey") int idSurvey);	
+
+    @Query("SELECT s.question.id FROM SurveyQuestions s WHERE s.survey.id = :idSurvey")
+    List<Integer> questionIdsBySurvey(@Param("idSurvey") int idSurvey);
+
 }
