@@ -21,9 +21,9 @@
 				<b>Creator Username:</b> {{survey.userDTO.username}}
 			</p>
 
-			<label for="Name"><b>New Survey Name (Leave empty to
+			<label for="editSurveyName"><b>New Survey Name (Leave empty to
 					avoid update)</b></label> <input type="text" class="form-control mb-4"
-				name="name" aria-describedby="Name" placeholder="Enter name"
+				name="name" id="editSurveyName" placeholder="Enter name"
 				ng-model="newSurveyName">
 			<button ng-click="modifySurvey()" class="btn btn-primary">Save
 				All Changes</button>
@@ -42,7 +42,7 @@
 				<div class="row mb-4">
 					<div class="col-md-12">
 						<h3>Add Questions:</h3>
-						<label for="Name"><b>Find question by Text</b></label>
+						<label for="filterQuestionText"><b>Find question by Text</b></label>
 
 						<div class="input-group mb-3">
 							<div class="input-group-prepend">
@@ -51,7 +51,7 @@
 									ng-click="filterQuestionByText(textFilterQuestion)">Search</button>
 							</div>
 							<input type="text" ng-model="textFilterQuestion"
-								class="form-control" name="textFilterQuestion"
+								class="form-control" name="textFilterQuestion" id="filterQuestionText"
 								placeholder="Enter search text">
 						</div>
 
@@ -70,9 +70,8 @@
 								type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown"
 								aria-expanded="false">Find By Category</button>
 							<ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-								<li ng-repeat="category in categories"
-									ng-click="filterQuestionByCategory($index)"><a
-									class="dropdown-item">{{category.name}}</a></li>
+								<li ng-repeat="category in categories">
+									<button type="button" class="dropdown-item" ng-click="filterQuestionByCategory($index)">{{category.name}}</button></li>
 							</ul>
 						</div>
 
@@ -130,7 +129,7 @@
 	<div id="myModal" class="modal" ng-style="{'display': displayModal}">
 		<div class="modal-content">
 			<div class="modal-header">
-				<span ng-click="modalManager(-1)" class="close">&times;</span>
+				<button type="button" ng-click="modalManager(-1)" class="close bg-transparent border-0" aria-label="Close question details">&times;</button>
 				<h3>Question Details</h3>
 			</div>
 			<div class="modal-body">

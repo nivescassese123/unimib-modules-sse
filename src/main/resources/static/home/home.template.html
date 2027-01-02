@@ -7,27 +7,27 @@
 	<div class="row mt-4">
 		<div class="col-md-12 d-flex justify-content-center">
 			<p>
-				<b>Find Surveys by Name and Code:</b>
+				<label for="searchSurvey"><b>Find Surveys by Name and Code:</b></label>
 			</p>
 		</div>
 	</div>
 
 	<div class="row d-flex justify-content-center">
 		<div class="col-md-4">
-			<div class="input-group mb-3">
+			<form class="input-group mb-3" ng-submit="findSurveyByText()">
 				<div class="input-group-prepend">
-					<button type="button" class="btn btn-outline-primary"
-						ng-click="findSurveyByText()" ng-style="{'display': displaySearchButton}">Search</button>
+					<button type="submit" class="btn btn-outline-primary"
+						ng-style="{'display': displaySearchButton}">Search</button>
 				</div>
 				<input type="text" ng-model="textSearch" class="form-control"
 					id="searchSurvey" placeholder="Enter search text">
-			</div>
+			</form>
 		</div>
 	</div>
 	<div class="row" ng-hide="isLogged">
 		<div class="col-md-12  d-flex justify-content-center">
 			<p>
-				<b>Get back to compile your survey:</b>
+				<label for="compilationCode"><b>Get back to compile your survey:</b></label>
 			</p>
 		</div>
 	</div>
@@ -46,7 +46,7 @@
 						ng-click="compileByCode()" ng-style="{'display': displaySearchButton}">Compile</button>
 				</div>
 				<input type="text" ng-model="compilationCode" class="form-control"
-					id="searchSurvey" placeholder="Enter the compilation code" required>
+					id="compilationCode" placeholder="Enter the compilation code" required>
 			</div>
 		</div>
 	</div>
@@ -110,14 +110,14 @@
 <div id="myModalGuest" class="modal" ng-style="{'display': displayModal}">
 	<div class="modal-content">
 		<div class="modal-header">
-			<span ng-click="modalManager(-1)" class="close">&times;</span>
+			<button type="button" ng-click="modalManager(-1)" class="close bg-transparent border-0" aria-label="Close guest dialog">&times;</button>
 			<h3>Compilation Code for Guest</h3>
 		</div>
 		<div class="modal-body">
 			<p>
-				<b>Email:</b> <input class="form-control"
+				<label for="emailGuest"><b>Email:</b></label> <input class="form-control"
 									 id="emailGuest" name="emailGuest" ng-model="emailGuest"
-									 required type="text" type="email"/>
+									 required type="text"/>
 				<h6 ng-show="errorEmail" style="color:red;display:inline"> Missing email</h6>
 			</p>
 			<p>

@@ -7,11 +7,11 @@
     </div>
     <form novalidate>
         <div class="row">
-            <dt class="col-sm-3">Modify question text:</dt>
+            <label class="col-sm-3 fw-bold" for="editQuestionText">Modify question text:</label>
         </div>
         <div class="row">
             <div class="col-md-4">
-                <input type="text" class="form-control rounded" ng-model="questiontext" aria-describedby="search-addon">
+                <input type="text" class="form-control rounded" ng-model="questiontext" id="editQuestionText">
                 <h6 ng-show="errorQuestion" style="color:red;display:inline"> Missing question</h6><br>
             </div>
         </div>
@@ -30,6 +30,7 @@
         <br>
         <div class="row">
             <div class="col-md-3">
+                <label for="customFile">Upload an image:</label>
                 <div class="input-group">
                     <input type="file" onchange="angular.element(this).scope().file_changed(this)" class="form-control" id="customFile" />
                     <div class="input-group-append">
@@ -44,7 +45,7 @@
         </div>
         <br>
         <div class="row">
-            <dt class="col-sm-3">Modify question type:</dt>
+            <p class="col-sm-3 fw-bold mb-0">Modify question type:</p>
             <h6 ng-show="errorQuestionType" style="color:red;display:inline">Missing question type</h6>
         </div>
         <div class="row">
@@ -73,7 +74,7 @@
         <div ng-show="showHideClosedM">
             <div class="row">
                 <div class="row">
-                    <dt class="col-sm-3">Modify answers:</dt>
+                    <p class="col-sm-3 fw-bold mb-0">Modify answers:</p>
                     <h6 ng-show="errorAnswer" style="color:red;display:inline">
                         At least 2 answers and no answer must be blank
                     </h6>
@@ -84,7 +85,8 @@
                     <ul>
                         <li ng-repeat="answer in questionAnswer">
                             <div class="input-group mb-3">
-                                <input type="text" class="form-control rounded" aria-describedby="button-addon2" ng-model="answer.text" placeholder="Answer" required/>
+                                <label class="visually-hidden" for="editAnswer{{$index}}">Answer {{$index + 1}}</label>
+                                <input type="text" class="form-control rounded" id="editAnswer{{$index}}" ng-model="answer.text" placeholder="Answer" required/>
                                 <button class="btn btn-outline-secondary" type="button" ng-click="removeAnswer($index)">Remove</button>
                             </div>
                         </li>
