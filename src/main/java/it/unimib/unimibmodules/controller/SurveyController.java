@@ -366,18 +366,18 @@ public class SurveyController extends DTOMapping<Survey, SurveyDTO> {
 	 * @see DTOMapping#convertToDTO
 	 */
 	@Override
-	public SurveyDTO convertToDTO(Survey survey) {
+	public SurveyDTO convertToDTO(final Survey survey) {
 
-		SurveyDTO surveyDTO = modelMapper.getTypeMap(Survey.class, SurveyDTO.class).map(survey);
+		final SurveyDTO surveyDTO = modelMapper.getTypeMap(Survey.class, SurveyDTO.class).map(survey);
 		modelMapper.getTypeMap(User.class, SurveyDTO.class).map(survey.getUser(), surveyDTO);
 		surveyDTO.setCreationDate(survey.getCreationDate(), TimeZone.getDefault().toString(),
 				survey.getCreationDateFormat());
-		TypeMap<Question, QuestionDTO> questionMap =
+		final TypeMap<Question, QuestionDTO> questionMap =
 				modelMapper.getTypeMap(Question.class, QuestionDTO.class);
 
-		Set<SurveyQuestionsDTO> surveyQuestionsDTOs = new HashSet<>();
-		for (SurveyQuestions question : survey.getSurveyQuestions()) {
-			SurveyQuestionsDTO surveyQuestionsDTO = new SurveyQuestionsDTO();
+		final Set<SurveyQuestionsDTO> surveyQuestionsDTOs = new HashSet<>();
+		for (final SurveyQuestions question : survey.getSurveyQuestions()) {
+			final SurveyQuestionsDTO surveyQuestionsDTO = new SurveyQuestionsDTO();
 			surveyQuestionsDTO.setId(question.getId());
 
 			if (question.getQuestion() != null) {

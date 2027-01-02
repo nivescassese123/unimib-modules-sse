@@ -61,10 +61,11 @@ public class PdfServiceImpl implements PdfService {
         document.addCreator("Unimib Modules");
     }
 
-    private static void addContent(Document document, List<Answer> answers) throws DocumentException {
+    private static void addContent(final Document document, final List<Answer> answers) throws DocumentException {
 
         float scaler = (document.getPageSize().getWidth() - document.leftMargin() - document.rightMargin());
-        for (int i=0;i < answers.size();i++)
+        final int answerCount = answers.size();
+        for (int i = 0; i < answerCount; i++)
         {
             Paragraph anchor = new Paragraph();
             if (i==0)
@@ -79,7 +80,7 @@ public class PdfServiceImpl implements PdfService {
             }
             addEmptyLine(anchor, 1);
             document.add(anchor);
-            if (answers.get(i).getQuestion().getUrlImage()!=null || (i!=answers.size()-1 && answers.get(i+1).getQuestion().getUrlImage()!=null))
+            if (answers.get(i).getQuestion().getUrlImage()!=null || (i!=answerCount-1 && answers.get(i+1).getQuestion().getUrlImage()!=null))
                 document.newPage();
         }
     }

@@ -79,10 +79,11 @@ public class UserController extends DTOMapping<User, UserDTO> {
     }
 
     protected String getSaltString() {
-        String saltChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
-        StringBuilder salt = new StringBuilder();
-        while (salt.length() < 18) { // length of the random string.
-            int index = (int) (rand.nextFloat() * saltChars.length());
+        final String saltChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
+        final int codeLength = 18;
+        final StringBuilder salt = new StringBuilder(codeLength);
+        for (int i = 0; i < codeLength; i++) {
+            final int index = (int) (rand.nextFloat() * saltChars.length());
             salt.append(saltChars.charAt(index));
         }
         return salt.toString();
